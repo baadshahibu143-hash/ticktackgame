@@ -1,0 +1,145 @@
+import React, { useState } from "react";
+import { Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+
+
+
+const App = () =>{
+
+  const [modalVisible, setModalVisible] = useState (false);
+
+  const onHandleEvent = () =>{
+    setModalVisible
+    
+  }
+
+  const tap = Gesture.Tap();
+
+  return(
+    
+    <GestureHandlerRootView style={styles.mainContainer}>
+      <SafeAreaView>
+     
+      <View style={styles.modalTextContainer}>
+        <Text style={{color:'red',fontSize:24, fontWeight:'bold'}}>Welcome</Text>
+        <Text style={styles.modalText}> to Bottom Sheet Modal</Text>
+      </View>
+
+      <View style={styles.loremContainer}>
+        <Text>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Minus quia vero veritatis omnis molestias neque tempora quae necessitatibus soluta asperiores doloribus, laboriosam nulla? Est animi consequatur vero velit maxime numquam.</Text>
+      </View>
+
+     
+      
+       <Modal
+          animationType="slide"
+          transparent={true}
+          visible={modalVisible}
+          onRequestClose={() => {
+            Alert.alert('Modal has been closed.');
+            setModalVisible(!modalVisible);
+          }}>
+          <View style={styles.centeredView}>
+            <View style={styles.modalView}>
+              <Text style={styles.modalText}>Hello World!</Text>
+              <Pressable
+                style={[styles.button, styles.buttonClose]}
+                onPress={() => setModalVisible(!modalVisible)}>
+                <Text style={styles.textStyle}>Hide Modal</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
+         <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.buttonContainer}>
+        <Text style={styles.buttonText}>Open Bottom Sheet</Text>
+      </TouchableOpacity>
+      
+     </SafeAreaView>
+    </GestureHandlerRootView>
+    
+  
+  )
+}
+
+export default App;
+
+const styles = StyleSheet.create({
+  mainContainer:{
+    flex:1
+  },
+  modalTextContainer:{
+    justifyContent:'center',
+    alignItems:'center',
+    margin:20,
+    flexDirection:'row'
+  },
+  modalText:{
+    fontSize:20,
+    fontWeight:'600',
+
+  },
+  loremContainer:{
+    width:300,
+    margin:30,
+    justifyContent:'center',
+    alignSelf:'center'
+  },
+  buttonContainer:{
+    width:200,
+    height:37,
+    borderColor:'grey',
+    borderWidth:1,
+    borderRadius:27,
+    backgroundColor:'#2196F3',
+    justifyContent:'center',
+    alignSelf:'center',
+  },
+  buttonText:{
+    color:'#fff',
+    alignSelf:'center',
+    fontSize:17,
+    fontWeight:'700'
+  },
+  centeredView:{
+     flex: 1,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    
+  },
+  modalView:{
+     margin: 20,
+     height:400,
+     width:400,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: 35,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  button:{
+     borderRadius: 20,
+    padding: 10,
+    elevation: 2,
+  },
+  buttonClose:{
+     backgroundColor: '#2196F3',
+  },
+  textStyle:{
+     color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  buttonOpen:{
+    backgroundColor: '#F194FF',
+  }
+
+})
